@@ -1,0 +1,400 @@
+Dec 21 08:00:00 bastion CRON[9000]: pam_unix(cron:session): session opened
+Dec 21 08:07:40 bastion sshd[4253]: Accepted publickey for backup from 10.3.153.126 port 41267 ssh2: ED25519 SHA256:redacted
+Dec 21 08:13:36 bastion sshd[4059]: Accepted publickey for deploy from 10.2.221.148 port 58009 ssh2: ED25519 SHA256:redacted
+Dec 21 08:14:04 bastion sshd[4259]: Accepted publickey for alice from 10.0.45.196 port 64963 ssh2: ED25519 SHA256:redacted
+Dec 21 08:17:18 bastion sshd[4197]: Accepted publickey for alice from 10.1.75.121 port 61276 ssh2: ED25519 SHA256:redacted
+Dec 21 08:18:00 bastion CRON[9001]: pam_unix(cron:session): session opened
+Dec 21 08:27:22 bastion sshd[4212]: Accepted publickey for alice from 10.3.180.204 port 45567 ssh2: ED25519 SHA256:redacted
+Dec 21 08:27:50 bastion sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/bin/ls
+Dec 21 08:29:46 bastion sshd[4318]: Accepted publickey for monitor from 10.0.205.178 port 41259 ssh2: ED25519 SHA256:redacted
+Dec 21 08:29:47 bastion sshd[4488]: Accepted publickey for alice from 10.0.23.151 port 58755 ssh2: ED25519 SHA256:redacted
+Dec 21 08:36:00 bastion CRON[9002]: pam_unix(cron:session): session opened
+Dec 21 08:42:04 bastion sshd[4264]: Disconnected from user alice 10.0.45.196 port 64963
+Dec 21 08:47:55 bastion sshd[4046]: Accepted publickey for alice from 10.0.208.248 port 62138 ssh2: ED25519 SHA256:redacted
+Dec 21 08:50:40 bastion sshd[4256]: Disconnected from user backup 10.3.153.126 port 41267
+Dec 21 08:50:47 bastion sshd[4495]: Disconnected from user alice 10.0.23.151 port 58755
+Dec 21 08:54:00 bastion CRON[9003]: pam_unix(cron:session): session opened
+Dec 21 08:55:05 bastion sshd[4075]: Accepted publickey for alice from 10.3.233.251 port 57114 ssh2: ED25519 SHA256:redacted
+Dec 21 08:55:46 bastion sshd[4319]: Disconnected from user monitor 10.0.205.178 port 41259
+Dec 21 08:56:51 bastion sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/bin/ls
+Dec 21 08:57:18 bastion sshd[4201]: Disconnected from user alice 10.1.75.121 port 61276
+Dec 21 09:03:36 bastion sshd[4064]: Disconnected from user deploy 10.2.221.148 port 58009
+Dec 21 09:04:39 bastion sshd[4244]: Accepted publickey for backup from 10.0.203.247 port 57106 ssh2: ED25519 SHA256:redacted
+Dec 21 09:11:00 bastion sshd[5364]: Failed password for root from 192.0.2.77 port 58035 ssh2
+Dec 21 09:12:00 bastion CRON[9004]: pam_unix(cron:session): session opened
+Dec 21 09:13:22 bastion sshd[4213]: Disconnected from user alice 10.3.180.204 port 45567
+Dec 21 09:20:15 bastion sshd[4274]: Accepted publickey for deploy from 10.3.96.24 port 53693 ssh2: ED25519 SHA256:redacted
+Dec 21 09:20:27 bastion sshd[4435]: Accepted publickey for backup from 10.1.196.190 port 46806 ssh2: ED25519 SHA256:redacted
+Dec 21 09:23:39 bastion sshd[4246]: Disconnected from user backup 10.0.203.247 port 57106
+Dec 21 09:27:51 bastion sshd[4286]: Accepted publickey for alice from 10.1.95.113 port 53930 ssh2: ED25519 SHA256:redacted
+Dec 21 09:28:55 bastion sshd[4048]: Disconnected from user alice 10.0.208.248 port 62138
+Dec 21 09:30:00 bastion CRON[9005]: pam_unix(cron:session): session opened
+Dec 21 09:30:05 bastion sshd[4082]: Disconnected from user alice 10.3.233.251 port 57114
+Dec 21 09:33:41 bastion sshd[4367]: Accepted publickey for deploy from 10.2.247.67 port 63967 ssh2: ED25519 SHA256:redacted
+Dec 21 09:33:45 bastion sshd[4161]: Accepted publickey for alice from 10.3.1.89 port 49018 ssh2: ED25519 SHA256:redacted
+Dec 21 09:39:07 bastion sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/bin/ls
+Dec 21 09:44:08 bastion sshd[4612]: Accepted publickey for deploy from 10.0.8.37 port 58643 ssh2: ED25519 SHA256:redacted
+Dec 21 09:45:08 bastion sshd[4615]: Disconnected from user deploy 10.0.8.37 port 58643
+Dec 21 09:48:00 bastion CRON[9006]: pam_unix(cron:session): session opened
+Dec 21 09:54:27 bastion sshd[4439]: Disconnected from user backup 10.1.196.190 port 46806
+Dec 21 09:59:15 bastion sshd[4281]: Disconnected from user deploy 10.3.96.24 port 53693
+Dec 21 10:00:28 bastion sshd[5378]: Did not receive identification string from 198.51.100.200 port 55912
+Dec 21 10:01:26 bastion sshd[5379]: Did not receive identification string from 198.51.100.200 port 43592
+Dec 21 10:01:58 bastion sshd[5380]: Did not receive identification string from 198.51.100.200 port 36597
+Dec 21 10:02:51 bastion sshd[4293]: Disconnected from user alice 10.1.95.113 port 53930
+Dec 21 10:03:12 bastion sshd[5385]: Did not receive identification string from 198.51.100.200 port 40498
+Dec 21 10:03:42 bastion sshd[5392]: Did not receive identification string from 198.51.100.200 port 55906
+Dec 21 10:04:42 bastion sshd[5397]: Did not receive identification string from 198.51.100.200 port 56393
+Dec 21 10:05:01 bastion sshd[4630]: Accepted publickey for deploy from 10.0.16.244 port 64803 ssh2: ED25519 SHA256:redacted
+Dec 21 10:06:00 bastion CRON[9007]: pam_unix(cron:session): session opened
+Dec 21 10:07:45 bastion sshd[4168]: Disconnected from user alice 10.3.1.89 port 49018
+Dec 21 10:09:28 bastion sshd[4030]: Accepted publickey for deploy from 10.3.126.247 port 50280 ssh2: ED25519 SHA256:redacted
+Dec 21 10:11:38 bastion sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/bin/ls
+Dec 21 10:20:55 bastion sshd[4466]: Accepted publickey for monitor from 10.0.78.131 port 62901 ssh2: ED25519 SHA256:redacted
+Dec 21 10:22:41 bastion sshd[4369]: Disconnected from user deploy 10.2.247.67 port 63967
+Dec 21 10:23:01 bastion sshd[4636]: Disconnected from user deploy 10.0.16.244 port 64803
+Dec 21 10:24:00 bastion CRON[9008]: pam_unix(cron:session): session opened
+Dec 21 10:33:28 bastion sshd[4649]: Accepted publickey for alice from 10.2.137.195 port 45501 ssh2: ED25519 SHA256:redacted
+Dec 21 10:38:35 bastion sshd[4371]: Accepted publickey for alice from 10.1.77.13 port 41822 ssh2: ED25519 SHA256:redacted
+Dec 21 10:42:00 bastion CRON[9009]: pam_unix(cron:session): session opened
+Dec 21 10:44:45 bastion sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/bin/ls
+Dec 21 10:48:28 bastion sshd[4498]: Accepted publickey for backup from 10.2.126.78 port 51254 ssh2: ED25519 SHA256:redacted
+Dec 21 10:51:28 bastion sshd[4654]: Disconnected from user alice 10.2.137.195 port 45501
+Dec 21 10:54:28 bastion sshd[4035]: Disconnected from user deploy 10.3.126.247 port 50280
+Dec 21 10:58:55 bastion sshd[4351]: Accepted publickey for backup from 10.1.103.171 port 52662 ssh2: ED25519 SHA256:redacted
+Dec 21 11:00:00 bastion CRON[9010]: pam_unix(cron:session): session opened
+Dec 21 11:01:35 bastion sshd[4372]: Disconnected from user alice 10.1.77.13 port 41822
+Dec 21 11:03:55 bastion sshd[4470]: Disconnected from user monitor 10.0.78.131 port 62901
+Dec 21 11:04:46 bastion sshd[4698]: Accepted publickey for deploy from 10.2.193.192 port 60717 ssh2: ED25519 SHA256:redacted
+Dec 21 11:07:35 bastion sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/bin/ls
+Dec 21 11:12:02 bastion sshd[4747]: Failed password for admin from 203.0.113.45 port 38050 ssh2
+Dec 21 11:12:06 bastion sshd[4749]: Failed password for admin from 203.0.113.45 port 58505 ssh2
+Dec 21 11:12:09 bastion sshd[4750]: Failed password for admin from 203.0.113.45 port 58220 ssh2
+Dec 21 11:12:13 bastion sshd[4755]: Failed password for root from 203.0.113.45 port 58737 ssh2
+Dec 21 11:12:15 bastion sshd[4758]: Failed password for root from 203.0.113.45 port 44960 ssh2
+Dec 21 11:12:18 bastion sshd[4761]: Failed password for admin from 203.0.113.45 port 56268 ssh2
+Dec 21 11:12:22 bastion sshd[4764]: Failed password for admin from 203.0.113.45 port 45520 ssh2
+Dec 21 11:12:25 bastion sshd[4767]: Failed password for root from 203.0.113.45 port 44744 ssh2
+Dec 21 11:12:29 bastion sshd[4771]: Failed password for invalid user ubuntu from 203.0.113.45 port 41329 ssh2
+Dec 21 11:12:33 bastion sshd[4777]: Failed password for invalid user ubuntu from 203.0.113.45 port 59856 ssh2
+Dec 21 11:12:35 bastion sshd[4782]: Failed password for invalid user ubuntu from 203.0.113.45 port 41226 ssh2
+Dec 21 11:12:37 bastion sshd[4786]: Failed password for admin from 203.0.113.45 port 44834 ssh2
+Dec 21 11:12:41 bastion sshd[4791]: Failed password for root from 203.0.113.45 port 58599 ssh2
+Dec 21 11:12:45 bastion sshd[4792]: Failed password for root from 203.0.113.45 port 59764 ssh2
+Dec 21 11:12:48 bastion sshd[4799]: Failed password for invalid user ubuntu from 203.0.113.45 port 56783 ssh2
+Dec 21 11:12:51 bastion sshd[4802]: Failed password for invalid user ubuntu from 203.0.113.45 port 58275 ssh2
+Dec 21 11:12:53 bastion sshd[4807]: Failed password for admin from 203.0.113.45 port 56233 ssh2
+Dec 21 11:12:55 bastion sshd[4812]: Failed password for invalid user ubuntu from 203.0.113.45 port 37418 ssh2
+Dec 21 11:12:59 bastion sshd[4814]: Failed password for root from 203.0.113.45 port 30049 ssh2
+Dec 21 11:13:01 bastion sshd[4820]: Failed password for admin from 203.0.113.45 port 49169 ssh2
+Dec 21 11:13:03 bastion sshd[4823]: Failed password for admin from 203.0.113.45 port 50543 ssh2
+Dec 21 11:13:06 bastion sshd[4828]: Failed password for invalid user ubuntu from 203.0.113.45 port 56983 ssh2
+Dec 21 11:13:08 bastion sshd[4829]: Failed password for admin from 203.0.113.45 port 38567 ssh2
+Dec 21 11:13:10 bastion sshd[4832]: Failed password for invalid user ubuntu from 203.0.113.45 port 47437 ssh2
+Dec 21 11:13:12 bastion sshd[4836]: Failed password for root from 203.0.113.45 port 46358 ssh2
+Dec 21 11:13:14 bastion sshd[4839]: Failed password for invalid user ubuntu from 203.0.113.45 port 52831 ssh2
+Dec 21 11:13:16 bastion sshd[4840]: Failed password for admin from 203.0.113.45 port 36447 ssh2
+Dec 21 11:13:20 bastion sshd[4843]: Failed password for admin from 203.0.113.45 port 37641 ssh2
+Dec 21 11:13:23 bastion sshd[4849]: Failed password for root from 203.0.113.45 port 43454 ssh2
+Dec 21 11:13:27 bastion sshd[4852]: Failed password for admin from 203.0.113.45 port 35153 ssh2
+Dec 21 11:13:31 bastion sshd[4856]: Failed password for admin from 203.0.113.45 port 38010 ssh2
+Dec 21 11:13:35 bastion sshd[4863]: Failed password for admin from 203.0.113.45 port 56016 ssh2
+Dec 21 11:13:39 bastion sshd[4865]: Failed password for invalid user ubuntu from 203.0.113.45 port 33680 ssh2
+Dec 21 11:13:42 bastion sshd[4868]: Failed password for admin from 203.0.113.45 port 50338 ssh2
+Dec 21 11:13:46 bastion sshd[4875]: Failed password for admin from 203.0.113.45 port 37791 ssh2
+Dec 21 11:13:49 bastion sshd[4882]: Failed password for invalid user ubuntu from 203.0.113.45 port 40629 ssh2
+Dec 21 11:13:51 bastion sshd[4883]: Failed password for root from 203.0.113.45 port 57377 ssh2
+Dec 21 11:13:55 bastion sshd[4889]: Failed password for invalid user ubuntu from 203.0.113.45 port 32694 ssh2
+Dec 21 11:14:00 bastion sshd[4896]: Failed password for root from 203.0.113.45 port 46766 ssh2
+Dec 21 11:14:01 bastion sshd[4898]: Failed password for admin from 203.0.113.45 port 53856 ssh2
+Dec 21 11:14:05 bastion sshd[4904]: Failed password for invalid user ubuntu from 203.0.113.45 port 43382 ssh2
+Dec 21 11:14:07 bastion sshd[4911]: Failed password for root from 203.0.113.45 port 37117 ssh2
+Dec 21 11:14:10 bastion sshd[4917]: Failed password for admin from 203.0.113.45 port 56648 ssh2
+Dec 21 11:14:13 bastion sshd[4919]: Failed password for root from 203.0.113.45 port 45667 ssh2
+Dec 21 11:14:15 bastion sshd[4926]: Failed password for admin from 203.0.113.45 port 32735 ssh2
+Dec 21 11:14:17 bastion sshd[4929]: Failed password for admin from 203.0.113.45 port 44330 ssh2
+Dec 21 11:14:20 bastion sshd[4936]: Failed password for admin from 203.0.113.45 port 30940 ssh2
+Dec 21 11:14:21 bastion sshd[4938]: Failed password for admin from 203.0.113.45 port 56041 ssh2
+Dec 21 11:14:23 bastion sshd[4940]: Failed password for invalid user ubuntu from 203.0.113.45 port 31206 ssh2
+Dec 21 11:14:27 bastion sshd[4945]: Failed password for admin from 203.0.113.45 port 56785 ssh2
+Dec 21 11:14:31 bastion sshd[4952]: Failed password for admin from 203.0.113.45 port 39006 ssh2
+Dec 21 11:14:34 bastion sshd[4959]: Failed password for root from 203.0.113.45 port 58795 ssh2
+Dec 21 11:14:36 bastion sshd[4965]: Failed password for invalid user ubuntu from 203.0.113.45 port 53186 ssh2
+Dec 21 11:14:40 bastion sshd[4970]: Failed password for invalid user ubuntu from 203.0.113.45 port 30948 ssh2
+Dec 21 11:14:44 bastion sshd[4973]: Failed password for invalid user ubuntu from 203.0.113.45 port 54789 ssh2
+Dec 21 11:14:47 bastion sshd[4976]: Failed password for admin from 203.0.113.45 port 56293 ssh2
+Dec 21 11:14:51 bastion sshd[4982]: Failed password for root from 203.0.113.45 port 39300 ssh2
+Dec 21 11:14:55 bastion sshd[4988]: Failed password for admin from 203.0.113.45 port 57144 ssh2
+Dec 21 11:14:59 bastion sshd[4990]: Failed password for root from 203.0.113.45 port 42693 ssh2
+Dec 21 11:15:00 bastion sshd[4453]: Accepted publickey for deploy from 10.0.133.86 port 48246 ssh2: ED25519 SHA256:redacted
+Dec 21 11:15:03 bastion sshd[4996]: Failed password for admin from 203.0.113.45 port 36620 ssh2
+Dec 21 11:15:07 bastion sshd[5002]: Failed password for root from 203.0.113.45 port 38060 ssh2
+Dec 21 11:15:10 bastion sshd[5005]: Failed password for admin from 203.0.113.45 port 38496 ssh2
+Dec 21 11:15:13 bastion sshd[5010]: Failed password for admin from 203.0.113.45 port 44512 ssh2
+Dec 21 11:15:17 bastion sshd[5012]: Failed password for admin from 203.0.113.45 port 32633 ssh2
+Dec 21 11:15:20 bastion sshd[5013]: Accepted password for admin from 203.0.113.45 port 51122 ssh2
+Dec 21 11:18:00 bastion CRON[9011]: pam_unix(cron:session): session opened
+Dec 21 11:20:46 bastion sshd[4701]: Disconnected from user deploy 10.2.193.192 port 60717
+Dec 21 11:20:55 bastion sshd[4352]: Disconnected from user backup 10.1.103.171 port 52662
+Dec 21 11:28:28 bastion sshd[4502]: Disconnected from user backup 10.2.126.78 port 51254
+Dec 21 11:35:12 bastion sshd[4055]: Accepted publickey for monitor from 10.0.145.52 port 64546 ssh2: ED25519 SHA256:redacted
+Dec 21 11:36:00 bastion CRON[9012]: pam_unix(cron:session): session opened
+Dec 21 11:52:00 bastion sshd[4456]: Disconnected from user deploy 10.0.133.86 port 48246
+Dec 21 11:53:47 bastion sshd[4600]: Accepted publickey for monitor from 10.1.98.131 port 59129 ssh2: ED25519 SHA256:redacted
+Dec 21 11:54:00 bastion CRON[9013]: pam_unix(cron:session): session opened
+Dec 21 11:56:32 bastion sshd[4397]: Accepted publickey for backup from 10.0.124.27 port 58217 ssh2: ED25519 SHA256:redacted
+Dec 21 12:10:27 bastion sshd[4516]: Accepted publickey for alice from 10.3.36.61 port 63149 ssh2: ED25519 SHA256:redacted
+Dec 21 12:12:00 bastion CRON[9014]: pam_unix(cron:session): session opened
+Dec 21 12:12:12 bastion sshd[4058]: Disconnected from user monitor 10.0.145.52 port 64546
+Dec 21 12:13:51 bastion sshd[4548]: Accepted publickey for monitor from 10.2.233.74 port 46042 ssh2: ED25519 SHA256:redacted
+Dec 21 12:15:32 bastion sshd[4400]: Disconnected from user backup 10.0.124.27 port 58217
+Dec 21 12:20:47 bastion sshd[4606]: Disconnected from user monitor 10.1.98.131 port 59129
+Dec 21 12:25:26 bastion sshd[4180]: Accepted publickey for deploy from 10.2.26.127 port 51654 ssh2: ED25519 SHA256:redacted
+Dec 21 12:30:00 bastion CRON[9015]: pam_unix(cron:session): session opened
+Dec 21 12:44:00 bastion sshd[5366]: Failed password for root from 192.0.2.77 port 51677 ssh2
+Dec 21 12:44:27 bastion sshd[4518]: Disconnected from user alice 10.3.36.61 port 63149
+Dec 21 12:47:26 bastion sshd[4183]: Disconnected from user deploy 10.2.26.127 port 51654
+Dec 21 12:48:00 bastion CRON[9016]: pam_unix(cron:session): session opened
+Dec 21 12:57:51 bastion sshd[4549]: Disconnected from user monitor 10.2.233.74 port 46042
+Dec 21 13:02:15 bastion sshd[4638]: Accepted publickey for deploy from 10.0.64.60 port 63989 ssh2: ED25519 SHA256:redacted
+Dec 21 13:06:00 bastion CRON[9017]: pam_unix(cron:session): session opened
+Dec 21 13:09:15 bastion sshd[4643]: Disconnected from user deploy 10.0.64.60 port 63989
+Dec 21 13:17:41 bastion sshd[4406]: Accepted publickey for backup from 10.0.130.109 port 51151 ssh2: ED25519 SHA256:redacted
+Dec 21 13:23:41 bastion sshd[4412]: Disconnected from user backup 10.0.130.109 port 51151
+Dec 21 13:24:00 bastion CRON[9018]: pam_unix(cron:session): session opened
+Dec 21 13:26:52 bastion sshd[4214]: Accepted publickey for deploy from 10.1.80.177 port 43491 ssh2: ED25519 SHA256:redacted
+Dec 21 13:27:08 bastion sshd[4723]: Accepted publickey for alice from 10.3.207.170 port 48421 ssh2: ED25519 SHA256:redacted
+Dec 21 13:33:38 bastion sshd[4297]: Accepted publickey for alice from 10.0.164.74 port 63250 ssh2: ED25519 SHA256:redacted
+Dec 21 13:35:55 bastion sshd[4663]: Accepted publickey for backup from 10.2.194.32 port 45974 ssh2: ED25519 SHA256:redacted
+Dec 21 13:37:52 bastion sshd[4219]: Disconnected from user deploy 10.1.80.177 port 43491
+Dec 21 13:38:30 bastion sshd[4377]: Accepted publickey for monitor from 10.1.32.189 port 60364 ssh2: ED25519 SHA256:redacted
+Dec 21 13:42:00 bastion CRON[9019]: pam_unix(cron:session): session opened
+Dec 21 13:43:19 bastion sshd[4555]: Accepted publickey for alice from 10.3.206.154 port 47690 ssh2: ED25519 SHA256:redacted
+Dec 21 13:45:12 bastion sshd[4091]: Accepted publickey for backup from 10.0.98.114 port 41757 ssh2: ED25519 SHA256:redacted
+Dec 21 13:46:08 bastion sshd[4729]: Disconnected from user alice 10.3.207.170 port 48421
+Dec 21 13:49:23 bastion sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/bin/ls
+Dec 21 13:52:07 bastion sshd[4706]: Accepted publickey for deploy from 10.0.190.117 port 60988 ssh2: ED25519 SHA256:redacted
+Dec 21 13:55:12 bastion sshd[4095]: Disconnected from user backup 10.0.98.114 port 41757
+Dec 21 13:55:48 bastion sshd[4306]: Accepted publickey for backup from 10.0.184.151 port 62892 ssh2: ED25519 SHA256:redacted
+Dec 21 13:57:25 bastion sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/bin/ls
+Dec 21 13:57:38 bastion sshd[4304]: Disconnected from user alice 10.0.164.74 port 63250
+Dec 21 13:57:39 bastion sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/bin/ls
+Dec 21 14:00:00 bastion CRON[9020]: pam_unix(cron:session): session opened
+Dec 21 14:01:53 bastion sshd[4593]: Accepted publickey for alice from 10.0.254.81 port 60623 ssh2: ED25519 SHA256:redacted
+Dec 21 14:02:44 bastion sshd[4671]: Accepted publickey for monitor from 10.3.234.35 port 64443 ssh2: ED25519 SHA256:redacted
+Dec 21 14:02:48 bastion sshd[4311]: Disconnected from user backup 10.0.184.151 port 62892
+Dec 21 14:04:32 bastion sshd[4123]: Accepted publickey for monitor from 10.3.99.207 port 45213 ssh2: ED25519 SHA256:redacted
+Dec 21 14:08:55 bastion sshd[4668]: Disconnected from user backup 10.2.194.32 port 45974
+Dec 21 14:09:43 bastion sshd[4506]: Accepted publickey for monitor from 10.1.16.138 port 43283 ssh2: ED25519 SHA256:redacted
+Dec 21 14:09:51 bastion sshd[4621]: Accepted publickey for monitor from 10.2.160.140 port 48406 ssh2: ED25519 SHA256:redacted
+Dec 21 14:14:07 bastion sshd[4712]: Disconnected from user deploy 10.0.190.117 port 60988
+Dec 21 14:14:19 bastion sshd[4561]: Disconnected from user alice 10.3.206.154 port 47690
+Dec 21 14:15:30 bastion sshd[4381]: Disconnected from user monitor 10.1.32.189 port 60364
+Dec 21 14:18:00 bastion CRON[9021]: pam_unix(cron:session): session opened
+Dec 21 14:20:13 bastion sshd[4019]: Accepted publickey for backup from 10.3.206.207 port 61749 ssh2: ED25519 SHA256:redacted
+Dec 21 14:21:26 bastion sshd[4101]: Accepted publickey for deploy from 10.0.220.75 port 41833 ssh2: ED25519 SHA256:redacted
+Dec 21 14:31:44 bastion sshd[4677]: Disconnected from user monitor 10.3.234.35 port 64443
+Dec 21 14:35:32 bastion sshd[4128]: Disconnected from user monitor 10.3.99.207 port 45213
+Dec 21 14:36:00 bastion CRON[9022]: pam_unix(cron:session): session opened
+Dec 21 14:37:43 bastion sshd[4510]: Disconnected from user monitor 10.1.16.138 port 43283
+Dec 21 14:37:53 bastion sshd[4594]: Disconnected from user alice 10.0.254.81 port 60623
+Dec 21 14:38:51 bastion sshd[4624]: Disconnected from user monitor 10.2.160.140 port 48406
+Dec 21 14:40:06 bastion sshd[5018]: Invalid user ansible from 198.51.100.23 port 31776
+Dec 21 14:40:07 bastion sshd[5022]: Failed password for invalid user ansible from 198.51.100.23 port 31776 ssh2
+Dec 21 14:40:11 bastion sshd[5023]: Invalid user support from 198.51.100.23 port 46411
+Dec 21 14:40:12 bastion sshd[5027]: Failed password for invalid user support from 198.51.100.23 port 46411 ssh2
+Dec 21 14:40:17 bastion sshd[5029]: Invalid user oracle from 198.51.100.23 port 42717
+Dec 21 14:40:18 bastion sshd[5035]: Failed password for invalid user oracle from 198.51.100.23 port 42717 ssh2
+Dec 21 14:40:26 bastion sshd[5042]: Invalid user www-data from 198.51.100.23 port 38487
+Dec 21 14:40:27 bastion sshd[5047]: Failed password for invalid user www-data from 198.51.100.23 port 38487 ssh2
+Dec 21 14:40:34 bastion sshd[5048]: Invalid user ftp from 198.51.100.23 port 45178
+Dec 21 14:40:35 bastion sshd[5050]: Failed password for invalid user ftp from 198.51.100.23 port 45178 ssh2
+Dec 21 14:40:46 bastion sshd[5055]: Invalid user www-data from 198.51.100.23 port 54734
+Dec 21 14:40:47 bastion sshd[5057]: Failed password for invalid user www-data from 198.51.100.23 port 54734 ssh2
+Dec 21 14:40:54 bastion sshd[5058]: Invalid user pi from 198.51.100.23 port 31141
+Dec 21 14:40:55 bastion sshd[5063]: Failed password for invalid user pi from 198.51.100.23 port 31141 ssh2
+Dec 21 14:41:06 bastion sshd[5069]: Invalid user oracle from 198.51.100.23 port 35641
+Dec 21 14:41:07 bastion sshd[5071]: Failed password for invalid user oracle from 198.51.100.23 port 35641 ssh2
+Dec 21 14:41:19 bastion sshd[5074]: Invalid user mysql from 198.51.100.23 port 56277
+Dec 21 14:41:20 bastion sshd[5079]: Failed password for invalid user mysql from 198.51.100.23 port 56277 ssh2
+Dec 21 14:41:28 bastion sshd[5081]: Invalid user ubuntu from 198.51.100.23 port 49460
+Dec 21 14:41:29 bastion sshd[5087]: Failed password for invalid user ubuntu from 198.51.100.23 port 49460 ssh2
+Dec 21 14:41:37 bastion sshd[5093]: Invalid user hadoop from 198.51.100.23 port 43954
+Dec 21 14:41:38 bastion sshd[5098]: Failed password for invalid user hadoop from 198.51.100.23 port 43954 ssh2
+Dec 21 14:41:51 bastion sshd[5100]: Invalid user mysql from 198.51.100.23 port 36012
+Dec 21 14:41:52 bastion sshd[5107]: Failed password for invalid user mysql from 198.51.100.23 port 36012 ssh2
+Dec 21 14:42:05 bastion sshd[5109]: Invalid user deploy from 198.51.100.23 port 49610
+Dec 21 14:42:06 bastion sshd[5112]: Failed password for invalid user deploy from 198.51.100.23 port 49610 ssh2
+Dec 21 14:42:13 bastion sshd[5114]: Invalid user ftp from 198.51.100.23 port 39828
+Dec 21 14:42:14 bastion sshd[5117]: Failed password for invalid user ftp from 198.51.100.23 port 39828 ssh2
+Dec 21 14:42:19 bastion sshd[5122]: Invalid user deploy from 198.51.100.23 port 51402
+Dec 21 14:42:20 bastion sshd[5126]: Failed password for invalid user deploy from 198.51.100.23 port 51402 ssh2
+Dec 21 14:42:28 bastion sshd[5133]: Invalid user postgres from 198.51.100.23 port 46583
+Dec 21 14:42:29 bastion sshd[5135]: Failed password for invalid user postgres from 198.51.100.23 port 46583 ssh2
+Dec 21 14:42:35 bastion sshd[5137]: Invalid user steam from 198.51.100.23 port 39018
+Dec 21 14:42:36 bastion sshd[5141]: Failed password for invalid user steam from 198.51.100.23 port 39018 ssh2
+Dec 21 14:42:43 bastion sshd[5143]: Invalid user support from 198.51.100.23 port 37248
+Dec 21 14:42:44 bastion sshd[5147]: Failed password for invalid user support from 198.51.100.23 port 37248 ssh2
+Dec 21 14:42:50 bastion sshd[5149]: Invalid user postgres from 198.51.100.23 port 44217
+Dec 21 14:42:51 bastion sshd[5155]: Failed password for invalid user postgres from 198.51.100.23 port 44217 ssh2
+Dec 21 14:43:04 bastion sshd[5156]: Invalid user user from 198.51.100.23 port 45081
+Dec 21 14:43:05 bastion sshd[5163]: Failed password for invalid user user from 198.51.100.23 port 45081 ssh2
+Dec 21 14:43:09 bastion sshd[5166]: Invalid user ansible from 198.51.100.23 port 55267
+Dec 21 14:43:10 bastion sshd[5172]: Failed password for invalid user ansible from 198.51.100.23 port 55267 ssh2
+Dec 21 14:43:13 bastion sshd[4024]: Disconnected from user backup 10.3.206.207 port 61749
+Dec 21 14:43:18 bastion sshd[5175]: Invalid user guest from 198.51.100.23 port 57750
+Dec 21 14:43:19 bastion sshd[5177]: Failed password for invalid user guest from 198.51.100.23 port 57750 ssh2
+Dec 21 14:43:25 bastion sshd[5183]: Invalid user deploy from 198.51.100.23 port 34162
+Dec 21 14:43:26 bastion sshd[5188]: Failed password for invalid user deploy from 198.51.100.23 port 34162 ssh2
+Dec 21 14:43:36 bastion sshd[5191]: Invalid user deploy from 198.51.100.23 port 54221
+Dec 21 14:43:37 bastion sshd[5197]: Failed password for invalid user deploy from 198.51.100.23 port 54221 ssh2
+Dec 21 14:43:47 bastion sshd[5202]: Invalid user jenkins from 198.51.100.23 port 46163
+Dec 21 14:43:48 bastion sshd[5209]: Failed password for invalid user jenkins from 198.51.100.23 port 46163 ssh2
+Dec 21 14:44:00 bastion sshd[5212]: Invalid user support from 198.51.100.23 port 41554
+Dec 21 14:44:01 bastion sshd[5213]: Failed password for invalid user support from 198.51.100.23 port 41554 ssh2
+Dec 21 14:44:11 bastion sshd[5218]: Invalid user git from 198.51.100.23 port 52138
+Dec 21 14:44:12 bastion sshd[5221]: Failed password for invalid user git from 198.51.100.23 port 52138 ssh2
+Dec 21 14:44:21 bastion sshd[5226]: Invalid user minecraft from 198.51.100.23 port 50368
+Dec 21 14:44:22 bastion sshd[5232]: Failed password for invalid user minecraft from 198.51.100.23 port 50368 ssh2
+Dec 21 14:44:27 bastion sshd[5234]: Invalid user ftp from 198.51.100.23 port 42725
+Dec 21 14:44:28 bastion sshd[5236]: Failed password for invalid user ftp from 198.51.100.23 port 42725 ssh2
+Dec 21 14:44:38 bastion sshd[5243]: Invalid user pi from 198.51.100.23 port 33504
+Dec 21 14:44:39 bastion sshd[5245]: Failed password for invalid user pi from 198.51.100.23 port 33504 ssh2
+Dec 21 14:44:46 bastion sshd[5250]: Invalid user deploy from 198.51.100.23 port 43840
+Dec 21 14:44:47 bastion sshd[5253]: Failed password for invalid user deploy from 198.51.100.23 port 43840 ssh2
+Dec 21 14:45:01 bastion sshd[5260]: Invalid user ftp from 198.51.100.23 port 59504
+Dec 21 14:45:02 bastion sshd[5267]: Failed password for invalid user ftp from 198.51.100.23 port 59504 ssh2
+Dec 21 14:45:09 bastion sshd[5270]: Invalid user jenkins from 198.51.100.23 port 53084
+Dec 21 14:45:10 bastion sshd[5273]: Failed password for invalid user jenkins from 198.51.100.23 port 53084 ssh2
+Dec 21 14:45:22 bastion sshd[5275]: Invalid user oracle from 198.51.100.23 port 41553
+Dec 21 14:45:23 bastion sshd[5276]: Failed password for invalid user oracle from 198.51.100.23 port 41553 ssh2
+Dec 21 14:45:33 bastion sshd[5279]: Invalid user user from 198.51.100.23 port 56228
+Dec 21 14:45:34 bastion sshd[5282]: Failed password for invalid user user from 198.51.100.23 port 56228 ssh2
+Dec 21 14:45:40 bastion sshd[5284]: Invalid user git from 198.51.100.23 port 39584
+Dec 21 14:45:41 bastion sshd[5290]: Failed password for invalid user git from 198.51.100.23 port 39584 ssh2
+Dec 21 14:45:52 bastion sshd[5293]: Invalid user steam from 198.51.100.23 port 32582
+Dec 21 14:45:53 bastion sshd[5294]: Failed password for invalid user steam from 198.51.100.23 port 32582 ssh2
+Dec 21 14:46:05 bastion sshd[4343]: Accepted publickey for alice from 10.0.74.39 port 47473 ssh2: ED25519 SHA256:redacted
+Dec 21 14:46:06 bastion sshd[5295]: Invalid user hadoop from 198.51.100.23 port 57331
+Dec 21 14:46:07 bastion sshd[5301]: Failed password for invalid user hadoop from 198.51.100.23 port 57331 ssh2
+Dec 21 14:46:21 bastion sshd[5306]: Invalid user mysql from 198.51.100.23 port 31373
+Dec 21 14:46:22 bastion sshd[5312]: Failed password for invalid user mysql from 198.51.100.23 port 31373 ssh2
+Dec 21 14:46:30 bastion sshd[5313]: Invalid user guest from 198.51.100.23 port 44940
+Dec 21 14:46:31 bastion sshd[5320]: Failed password for invalid user guest from 198.51.100.23 port 44940 ssh2
+Dec 21 14:46:42 bastion sshd[5323]: Invalid user oracle from 198.51.100.23 port 37757
+Dec 21 14:46:43 bastion sshd[5325]: Failed password for invalid user oracle from 198.51.100.23 port 37757 ssh2
+Dec 21 14:46:50 bastion sshd[5327]: Invalid user ansible from 198.51.100.23 port 39551
+Dec 21 14:46:51 bastion sshd[5332]: Failed password for invalid user ansible from 198.51.100.23 port 39551 ssh2
+Dec 21 14:47:04 bastion sshd[5334]: Invalid user www-data from 198.51.100.23 port 51768
+Dec 21 14:47:05 bastion sshd[5340]: Failed password for invalid user www-data from 198.51.100.23 port 51768 ssh2
+Dec 21 14:47:13 bastion sshd[5347]: Invalid user steam from 198.51.100.23 port 55046
+Dec 21 14:47:14 bastion sshd[5350]: Failed password for invalid user steam from 198.51.100.23 port 55046 ssh2
+Dec 21 14:47:25 bastion sshd[5354]: Invalid user minecraft from 198.51.100.23 port 36035
+Dec 21 14:47:26 bastion sshd[5359]: Failed password for invalid user minecraft from 198.51.100.23 port 36035 ssh2
+Dec 21 14:47:49 bastion sshd[4359]: Accepted publickey for monitor from 10.1.83.213 port 48805 ssh2: ED25519 SHA256:redacted
+Dec 21 14:51:26 bastion sshd[4104]: Disconnected from user deploy 10.0.220.75 port 41833
+Dec 21 14:54:00 bastion CRON[9023]: pam_unix(cron:session): session opened
+Dec 21 14:54:01 bastion sshd[4153]: Accepted publickey for backup from 10.3.73.161 port 64988 ssh2: ED25519 SHA256:redacted
+Dec 21 14:55:32 bastion sshd[4106]: Accepted publickey for backup from 10.0.106.92 port 63507 ssh2: ED25519 SHA256:redacted
+Dec 21 15:07:40 bastion sshd[4013]: Accepted publickey for monitor from 10.1.186.29 port 60814 ssh2: ED25519 SHA256:redacted
+Dec 21 15:08:32 bastion sshd[4108]: Disconnected from user backup 10.0.106.92 port 63507
+Dec 21 15:10:01 bastion sshd[4157]: Disconnected from user backup 10.3.73.161 port 64988
+Dec 21 15:12:00 bastion CRON[9024]: pam_unix(cron:session): session opened
+Dec 21 15:12:40 bastion sshd[4018]: Disconnected from user monitor 10.1.186.29 port 60814
+Dec 21 15:19:57 bastion sshd[4519]: Accepted publickey for monitor from 10.2.174.67 port 45793 ssh2: ED25519 SHA256:redacted
+Dec 21 15:20:55 bastion sshd[4388]: Accepted publickey for deploy from 10.0.102.209 port 63484 ssh2: ED25519 SHA256:redacted
+Dec 21 15:20:57 bastion sshd[4524]: Disconnected from user monitor 10.2.174.67 port 45793
+Dec 21 15:22:49 bastion sshd[4366]: Disconnected from user monitor 10.1.83.213 port 48805
+Dec 21 15:26:05 bastion sshd[4347]: Disconnected from user alice 10.0.74.39 port 47473
+Dec 21 15:26:34 bastion sshd[4656]: Accepted publickey for monitor from 10.2.219.8 port 62695 ssh2: ED25519 SHA256:redacted
+Dec 21 15:30:00 bastion CRON[9025]: pam_unix(cron:session): session opened
+Dec 21 15:34:03 bastion sshd[4229]: Accepted publickey for deploy from 10.2.236.123 port 42420 ssh2: ED25519 SHA256:redacted
+Dec 21 15:37:00 bastion sshd[5369]: Failed password for root from 192.0.2.77 port 41354 ssh2
+Dec 21 15:39:03 bastion sshd[4236]: Disconnected from user deploy 10.2.236.123 port 42420
+Dec 21 15:40:37 bastion sshd[4270]: Accepted publickey for alice from 10.3.242.46 port 56277 ssh2: ED25519 SHA256:redacted
+Dec 21 15:44:34 bastion sshd[4660]: Disconnected from user monitor 10.2.219.8 port 62695
+Dec 21 15:44:55 bastion sshd[4394]: Disconnected from user deploy 10.0.102.209 port 63484
+Dec 21 15:48:00 bastion CRON[9026]: pam_unix(cron:session): session opened
+Dec 21 15:52:37 bastion sshd[4272]: Disconnected from user alice 10.3.242.46 port 56277
+Dec 21 15:54:54 bastion sshd[4583]: Accepted publickey for alice from 10.0.74.89 port 60200 ssh2: ED25519 SHA256:redacted
+Dec 21 16:06:00 bastion CRON[9027]: pam_unix(cron:session): session opened
+Dec 21 16:16:54 bastion sshd[4584]: Disconnected from user alice 10.0.74.89 port 60200
+Dec 21 16:19:20 bastion sshd[4040]: Accepted publickey for alice from 10.2.102.142 port 60917 ssh2: ED25519 SHA256:redacted
+Dec 21 16:19:46 bastion sshd[4203]: Accepted publickey for deploy from 10.0.89.204 port 45319 ssh2: ED25519 SHA256:redacted
+Dec 21 16:20:01 bastion sshd[4481]: Accepted publickey for deploy from 10.0.52.17 port 45021 ssh2: ED25519 SHA256:redacted
+Dec 21 16:24:00 bastion CRON[9028]: pam_unix(cron:session): session opened
+Dec 21 16:42:00 bastion CRON[9029]: pam_unix(cron:session): session opened
+Dec 21 16:43:50 bastion sshd[4715]: Accepted publickey for deploy from 10.3.118.34 port 51685 ssh2: ED25519 SHA256:redacted
+Dec 21 16:48:43 bastion sshd[4110]: Accepted publickey for backup from 10.3.219.143 port 45233 ssh2: ED25519 SHA256:redacted
+Dec 21 16:49:56 bastion sshd[4688]: Accepted publickey for deploy from 10.0.136.142 port 64819 ssh2: ED25519 SHA256:redacted
+Dec 21 16:57:50 bastion sshd[4717]: Disconnected from user deploy 10.3.118.34 port 51685
+Dec 21 16:59:20 bastion sshd[4045]: Disconnected from user alice 10.2.102.142 port 60917
+Dec 21 17:00:00 bastion CRON[9030]: pam_unix(cron:session): session opened
+Dec 21 17:04:40 bastion sshd[4424]: Accepted publickey for monitor from 10.2.86.155 port 56954 ssh2: ED25519 SHA256:redacted
+Dec 21 17:05:01 bastion sshd[4482]: Disconnected from user deploy 10.0.52.17 port 45021
+Dec 21 17:05:43 bastion sshd[4742]: Failed password for alice from 10.0.4.20 port 46230 ssh2
+Dec 21 17:06:40 bastion sshd[4428]: Disconnected from user monitor 10.2.86.155 port 56954
+Dec 21 17:08:46 bastion sshd[4205]: Disconnected from user deploy 10.0.89.204 port 45319
+Dec 21 17:09:56 bastion sshd[4695]: Disconnected from user deploy 10.0.136.142 port 64819
+Dec 21 17:14:58 bastion sshd[4736]: Failed password for alice from 10.0.4.20 port 46858 ssh2
+Dec 21 17:18:00 bastion CRON[9031]: pam_unix(cron:session): session opened
+Dec 21 17:25:23 bastion sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/bin/ls
+Dec 21 17:32:00 bastion sshd[4459]: Accepted publickey for deploy from 10.2.54.27 port 44284 ssh2: ED25519 SHA256:redacted
+Dec 21 17:33:27 bastion sshd[4536]: Accepted publickey for backup from 10.3.201.30 port 41618 ssh2: ED25519 SHA256:redacted
+Dec 21 17:34:27 bastion sshd[4543]: Disconnected from user backup 10.3.201.30 port 41618
+Dec 21 17:34:43 bastion sshd[4117]: Disconnected from user backup 10.3.219.143 port 45233
+Dec 21 17:36:00 bastion CRON[9032]: pam_unix(cron:session): session opened
+Dec 21 17:42:11 bastion sshd[4575]: Accepted publickey for monitor from 10.2.202.140 port 59337 ssh2: ED25519 SHA256:redacted
+Dec 21 17:50:56 bastion sshd[4414]: Accepted publickey for backup from 10.2.141.10 port 41635 ssh2: ED25519 SHA256:redacted
+Dec 21 17:52:55 bastion sshd[4566]: Accepted publickey for backup from 10.1.245.220 port 49748 ssh2: ED25519 SHA256:redacted
+Dec 21 17:54:00 bastion CRON[9033]: pam_unix(cron:session): session opened
+Dec 21 17:56:30 bastion sshd[4142]: Accepted publickey for backup from 10.2.206.225 port 47375 ssh2: ED25519 SHA256:redacted
+Dec 21 18:01:54 bastion sshd[4474]: Accepted publickey for monitor from 10.0.155.25 port 63798 ssh2: ED25519 SHA256:redacted
+Dec 21 18:03:55 bastion sshd[4570]: Disconnected from user backup 10.1.245.220 port 49748
+Dec 21 18:07:28 bastion sshd[4746]: Failed password for alice from 10.0.4.20 port 52225 ssh2
+Dec 21 18:12:00 bastion CRON[9034]: pam_unix(cron:session): session opened
+Dec 21 18:13:12 bastion sshd[4590]: Accepted publickey for backup from 10.1.116.96 port 45555 ssh2: ED25519 SHA256:redacted
+Dec 21 18:14:06 bastion sshd[4618]: Accepted publickey for alice from 10.3.25.53 port 56930 ssh2: ED25519 SHA256:redacted
+Dec 21 18:16:00 bastion sshd[4463]: Disconnected from user deploy 10.2.54.27 port 44284
+Dec 21 18:16:11 bastion sshd[4579]: Disconnected from user monitor 10.2.202.140 port 59337
+Dec 21 18:18:56 bastion sshd[4418]: Disconnected from user backup 10.2.141.10 port 41635
+Dec 21 18:23:00 bastion sshd[5372]: Failed password for root from 192.0.2.77 port 30718 ssh2
+Dec 21 18:25:30 bastion sshd[4147]: Disconnected from user backup 10.2.206.225 port 47375
+Dec 21 18:30:00 bastion CRON[9035]: pam_unix(cron:session): session opened
+Dec 21 18:33:28 bastion sshd[4188]: Accepted publickey for alice from 10.0.78.131 port 61007 ssh2: ED25519 SHA256:redacted
+Dec 21 18:41:54 bastion sshd[4479]: Disconnected from user monitor 10.0.155.25 port 63798
+Dec 21 18:42:12 bastion sshd[4592]: Disconnected from user backup 10.1.116.96 port 45555
+Dec 21 18:47:06 bastion sshd[4620]: Disconnected from user alice 10.3.25.53 port 56930
+Dec 21 18:48:00 bastion CRON[9036]: pam_unix(cron:session): session opened
+Dec 21 18:49:01 bastion sshd[4174]: Accepted publickey for monitor from 10.3.71.11 port 46407 ssh2: ED25519 SHA256:redacted
+Dec 21 19:05:28 bastion sshd[4191]: Disconnected from user alice 10.0.78.131 port 61007
+Dec 21 19:06:00 bastion CRON[9037]: pam_unix(cron:session): session opened
+Dec 21 19:09:34 bastion sshd[4443]: Accepted publickey for deploy from 10.3.231.185 port 52827 ssh2: ED25519 SHA256:redacted
+Dec 21 19:11:25 bastion sshd[4333]: Accepted publickey for monitor from 10.3.109.24 port 59171 ssh2: ED25519 SHA256:redacted
+Dec 21 19:14:45 bastion sshd[4006]: Accepted publickey for backup from 10.2.84.200 port 52573 ssh2: ED25519 SHA256:redacted
+Dec 21 19:18:01 bastion sshd[4175]: Disconnected from user monitor 10.3.71.11 port 46407
+Dec 21 19:24:00 bastion CRON[9038]: pam_unix(cron:session): session opened
+Dec 21 19:26:36 bastion sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/bin/ls
+Dec 21 19:27:13 bastion sshd[4132]: Accepted publickey for deploy from 10.2.20.9 port 61014 ssh2: ED25519 SHA256:redacted
+Dec 21 19:36:55 bastion sshd[4527]: Accepted publickey for alice from 10.2.160.114 port 60946 ssh2: ED25519 SHA256:redacted
+Dec 21 19:38:45 bastion sshd[4009]: Disconnected from user backup 10.2.84.200 port 52573
+Dec 21 19:39:26 bastion sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/bin/ls
+Dec 21 19:41:47 bastion sshd[4221]: Accepted publickey for alice from 10.3.125.238 port 54110 ssh2: ED25519 SHA256:redacted
+Dec 21 19:42:00 bastion CRON[9039]: pam_unix(cron:session): session opened
+Dec 21 19:43:26 bastion sshd[4322]: Accepted publickey for monitor from 10.0.222.186 port 42699 ssh2: ED25519 SHA256:redacted
+Dec 21 19:45:20 bastion sshd[4069]: Accepted publickey for deploy from 10.2.109.158 port 57336 ssh2: ED25519 SHA256:redacted
+Dec 21 19:47:13 bastion sshd[4139]: Disconnected from user deploy 10.2.20.9 port 61014
+Dec 21 19:47:33 bastion sshd[4208]: Accepted publickey for monitor from 10.0.225.120 port 62060 ssh2: ED25519 SHA256:redacted
+Dec 21 19:49:24 bastion sshd[4237]: Accepted publickey for monitor from 10.1.184.71 port 40907 ssh2: ED25519 SHA256:redacted
+Dec 21 19:49:29 bastion sshd[4682]: Accepted publickey for alice from 10.1.146.96 port 60964 ssh2: ED25519 SHA256:redacted
+Dec 21 19:54:33 bastion sshd[4084]: Accepted publickey for alice from 10.2.131.69 port 63224 ssh2: ED25519 SHA256:redacted
+Dec 21 19:57:34 bastion sshd[4447]: Disconnected from user deploy 10.3.231.185 port 52827
+Dec 21 19:58:33 bastion sshd[4086]: Disconnected from user alice 10.2.131.69 port 63224
+Dec 21 20:01:25 bastion sshd[4336]: Disconnected from user monitor 10.3.109.24 port 59171
+Dec 21 20:13:55 bastion sshd[4529]: Disconnected from user alice 10.2.160.114 port 60946
+Dec 21 20:19:20 bastion sshd[4071]: Disconnected from user deploy 10.2.109.158 port 57336
+Dec 21 20:22:26 bastion sshd[4327]: Disconnected from user monitor 10.0.222.186 port 42699
+Dec 21 20:25:47 bastion sshd[4228]: Disconnected from user alice 10.3.125.238 port 54110
+Dec 21 20:29:29 bastion sshd[4685]: Disconnected from user alice 10.1.146.96 port 60964
+Dec 21 20:33:24 bastion sshd[4239]: Disconnected from user monitor 10.1.184.71 port 40907
+Dec 21 20:36:33 bastion sshd[4211]: Disconnected from user monitor 10.0.225.120 port 62060

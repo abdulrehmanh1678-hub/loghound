@@ -1,0 +1,104 @@
+# loghound default rules.
+#
+# Copy this file, change what you need and pass it with `--config my-rules.toml`.
+# Anything you leave out keeps the value shown here. Severities are one of:
+# info, low, medium, high, critical.
+
+[allowlist]
+# IPs or CIDR ranges that never produce findings (monitoring hosts, your VPN ...).
+ips = []
+
+[rules.brute_force]
+enabled = true
+severity = "high"
+# Flag an IP once it has `threshold` failed logins inside `window_seconds`.
+threshold = 5
+window_seconds = 300
+# HTTP requests also count as failed logins when the status is one of these
+# and the path contains one of the login markers below.
+http_failure_statuses = [401, 403]
+http_login_paths = ["login", "signin", "sign-in", "wp-login", "xmlrpc.php", "auth", "session"]
+
+[rules.success_after_bruteforce]
+# A successful login from an IP that was brute forcing is the most important
+# thing in the report.
+enabled = true
+severity = "critical"
+
+[rules.user_enumeration]
+# Many different invalid user names from one IP.
+enabled = true
+severity = "medium"
+threshold = 5
+
+[rules.port_scan]
+# Needs records with a destination port (firewall logs in JSON).
+enabled = true
+severity = "high"
+threshold = 15
+window_seconds = 60
+
+[rules.ssh_probe]
+# Connections that never complete the SSH handshake: typical of scanners.
+enabled = true
+severity = "low"
+threshold = 3
+
+[rules.path_scan]
+# Directory brute forcing: many distinct paths answered with these statuses.
+enabled = true
+severity = "medium"
+threshold = 20
+window_seconds = 60
+statuses = [404]
+
+[rules.suspicious_user_agent]
+enabled = true
+flag_empty = true
+empty_severity = "low"
+# Your patterns are added to the built-in list unless replace_defaults is true.
+# Patterns are case-insensitive Python regular expressions.
+replace_defaults = false
+patterns = [
+  { name = "sqlmap", pattern = "sqlmap", severity = "high" },
+  { name = "nikto", pattern = "nikto", severity = "high" },
+  { name = "nuclei", pattern = "nuclei", severity = "high" },
+  { name = "wpscan", pattern = "wpscan", severity = "high" },
+  { name = "hydra", pattern = "hydra", severity = "high" },
+  { name = "directory brute forcer", pattern = "dirbuster|gobuster|feroxbuster|ffuf|\\bdirb\\b|wfuzz", severity = "high" },
+  { name = "nmap", pattern = "nmap", severity = "medium" },
+  { name = "masscan", pattern = "masscan", severity = "medium" },
+  { name = "zgrab", pattern = "zgrab", severity = "medium" },
+  { name = "vulnerability scanner", pattern = "acunetix|nessus|openvas|qualys|netsparker|burp", severity = "medium" },
+  { name = "libwww-perl", pattern = "libwww-perl", severity = "medium" },
+  { name = "scripted client", pattern = "python-requests|python-urllib|go-http-client|okhttp|java/|wget/|curl/", severity = "low" },
+]
+
+[rules.suspicious_request]
+enabled = true
+replace_defaults = false
+patterns = [
+  { name = "log4shell", pattern = "\\$\\{jndi:|%24%7bjndi", severity = "critical" },
+  { name = "command injection", pattern = "(;|%3b|\\|)\\s*(wget|curl|bash|sh|nc)(\\s|%20|\\+)|/bin/(ba)?sh", severity = "critical" },
+  { name = "sql injection", pattern = "union(\\s|%20|\\+|/\\*\\*/)+(all(\\s|%20|\\+)+)?select|'(\\s|%20|\\+)*or(\\s|%20|\\+)+'?1'?(\\s|%20|\\+)*=|sleep\\(\\d+\\)|benchmark\\(", severity = "high" },
+  { name = "path traversal", pattern = "\\.\\./|\\.\\.%2f|%2e%2e(/|%2f)", severity = "high" },
+  { name = "cross-site scripting", pattern = "<script|%3cscript|javascript:|onerror(=|%3d)", severity = "medium" },
+  { name = "sensitive file probe", pattern = "/\\.env\\b|/\\.git/|wp-config\\.php|/etc/passwd|/\\.aws/|/\\.ssh/|id_rsa|phpinfo\\.php", severity = "medium" },
+  { name = "admin panel probe", pattern = "/phpmyadmin|/pma/|/adminer|/manager/html|/solr/admin|/actuator", severity = "low" },
+]
+
+[rules.error_spike]
+enabled = true
+severity = "medium"
+# Errors are counted per bucket. A bucket is a spike when it has at least
+# `min_count` errors and at least `multiplier` times the median bucket.
+bucket_seconds = 60
+min_count = 10
+multiplier = 3.0
+
+[json]
+# Extra keys to try (before the built-in ones) when reading JSON logs, e.g.
+# fields = { ip = ["peer.address"], status = ["resp.code"] }
+fields = {}
+failed_actions = ["failed", "login_failed", "failed_login", "auth_failed", "auth_failure", "authentication_failure"]
+accepted_actions = ["accepted", "login", "login_success", "auth_success", "authentication_success"]

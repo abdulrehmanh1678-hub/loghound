@@ -1,0 +1,25 @@
+# Example rule overrides for loghound.
+#
+#   loghound analyze /var/log/nginx/access.log --config examples/rules.toml
+#
+# Only the settings you list change; everything else keeps the defaults
+# (see `loghound rules` for the full list).
+
+[allowlist]
+# Our uptime monitor polls /healthz with python-requests every few minutes.
+ips = ["10.0.0.5"]
+
+[rules.brute_force]
+# Be a little stricter on a bastion host.
+threshold = 4
+window_seconds = 600
+
+[rules.path_scan]
+statuses = [403, 404]
+
+[rules.suspicious_user_agent]
+patterns = [
+  # Add your own patterns; a pattern with the same name as a built-in one replaces it.
+  { name = "scripted client", pattern = "go-http-client|okhttp|java/|wget/", severity = "info" },
+  { name = "headless browser", pattern = "headlesschrome|phantomjs", severity = "low" },
+]
