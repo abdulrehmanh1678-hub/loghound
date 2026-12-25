@@ -84,6 +84,44 @@ def test_a_folded_line_counts_as_often_as_it_says():
     assert sum(1 for _ in parser.parse([forged])) == 10_000
 
 
+PAM = "authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.1"
+
+
+@pytest.mark.parametrize(
+    ("line", "ip", "user", "count"),
+    [
+        (f"sshd[7]: pam_unix(sshd:auth): {PAM}  user=root", "192.0.2.1", "root", 1),
+        (f"sshd(pam_unix)[7]: {PAM} ", "192.0.2.1", None, 1),
+        (f"sshd-session[7]: PAM 4 more {PAM.replace('failure', 'failures')}  user=root", "192.0.2.1", "root", 4),
+        (
+            f"sshd[7]: pam_unix(sshd:auth): {PAM.replace('192.0.2.1', 'dsl-7.example.net')}",
+            "dsl-7.example.net",
+            None,
+            1,
+        ),
+    ],
+)
+def test_pam_speaks_up_when_sshd_says_nothing(line, ip, user, count):
+    parser = SSHParser(year=2026)
+    assert parser.matches(f"Dec 21 10:00:01 host {line}")
+    events = list(parser.parse([f"Dec 21 10:00:01 host {line}"]))
+    assert [(e.action, e.ip, e.user) for e in events] == [("failed", ip, user)] * count
+    assert parser.stats.events == count
+
+
+def test_an_attempt_that_both_report_counts_once():
+    parser = SSHParser(year=2026)
+    head = "Dec 21 10:00:01 host sshd[7]:"
+    (ev,) = parser.parse([
+        f"{head} pam_unix(sshd:auth): {PAM}  user=root",
+        f"{head} Failed password for root from 192.0.2.1 port 1 ssh2",
+        f"{head} PAM 2 more {PAM.replace('failure', 'failures')}  user=root",
+        f"{head} pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=",
+    ])  # fmt: skip
+    assert ev.message.startswith("Failed password")
+    assert (parser.stats.events, parser.stats.skipped, parser.stats.malformed) == (1, 3, 0)
+
+
 def years(parser: SSHParser, *days: str) -> list[tuple[int, int]]:
     lines = [f"{day} 10:00:03 host sshd[9]: Failed password for root from 192.0.2.1 port 1 ssh2" for day in days]
     return [(e.timestamp.year, e.timestamp.month) for e in parser.parse(lines)]

@@ -130,9 +130,10 @@ file, bad config, unknown format).
 
 ### Supported log formats
 
-- **SSH**: OpenSSH messages (`sshd`, and `sshd-session` and `sshd-auth` on newer servers) in syslog / `auth.log` / `secure`, with classic
-  (`Dec 21 10:00:01`) or ISO 8601 timestamps. Other programs in the same file (sudo,
-  cron …) are skipped.
+- **SSH**: OpenSSH messages (`sshd`, and `sshd-session` and `sshd-auth` on newer servers) in syslog /
+  `auth.log` / `secure`, with classic (`Dec 21 10:00:01`) or ISO 8601 timestamps. Lines that rsyslog
+  folded ("message repeated 5 times") count as often as they say. PAM's lines about failed logins are
+  used when `sshd`'s own are missing. Other programs in the same file (sudo, cron …) are skipped.
 - **Access logs**: Apache and Nginx Common and Combined Log Format, including escaped
   quotes and garbage request lines such as TLS handshakes sent to a plain-HTTP port.
 - **JSON Lines**: one object per line. Fields are found through a list of common names
@@ -240,7 +241,7 @@ addresses come from the IP ranges reserved for documentation (RFC 5737:
 
 ```bash
 pip install -e ".[dev]"
-pytest --cov          # 120+ tests, ~99% coverage
+pytest --cov          # 130+ tests, ~99% coverage
 ruff check . && ruff format --check .
 python scripts/generate_samples.py   # regenerate samples/
 ```

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from calendar import isleap
+from collections.abc import Iterable, Iterator
 from datetime import UTC, datetime, timedelta
 
 from loghound.models import LogEvent, to_utc
@@ -12,12 +13,12 @@ from loghound.parsers.base import Parser
 # "Dec 22 10:15:01 web01 sshd[1234]: message"
 _BSD_SYSLOG = re.compile(
     r"^(?P<month>[A-Z][a-z]{2})\s+(?P<day>\d{1,2})\s+(?P<time>\d{2}:\d{2}:\d{2})\s+"
-    r"(?P<host>\S+)\s+(?P<proc>[\w.\-/]+)(?:\[\d+\])?:\s*(?P<msg>.*)$"
+    r"(?P<host>\S+)\s+(?P<proc>[\w.\-/]+)(?:\(pam_unix\))?(?:\[\d+\])?:\s*(?P<msg>.*)$"
 )
 # "2026-12-22T10:15:01.123456+00:00 web01 sshd[1234]: message"
 _ISO_SYSLOG = re.compile(
     r"^(?P<iso>\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)\s+"
-    r"(?P<host>\S+)\s+(?P<proc>[\w.\-/]+)(?:\[\d+\])?:\s*(?P<msg>.*)$"
+    r"(?P<host>\S+)\s+(?P<proc>[\w.\-/]+)(?:\(pam_unix\))?(?:\[\d+\])?:\s*(?P<msg>.*)$"
 )
 
 # Since OpenSSH 9.8 (July 2024) a program of its own handles each connection, and since 10.0 another one the login.
@@ -30,10 +31,17 @@ _MOST_REPEATS = 10_000  # a damaged or forged number must not fill the memory
 _IP = r"(?P<ip>[0-9a-fA-F:.]+)"
 _PORT = r"(?: port (?P<port>\d+))?"
 
+# What the login library (PAM) writes about a failed login. The remote host can be a name instead of an address.
+_PAM_FAILURE = re.compile(
+    r"^(?:pam_\w+\(sshd:auth\): |PAM (?P<times>\d{1,9}) more )?authentication failures?; .*\brhost=(?P<ip>[^\s=]+)"
+    r"(?:\s+user=(?P<user>\S+))?\s*$"
+)
+
 # Order matters: the first matching pattern wins.
 _MESSAGES: list[tuple[str, re.Pattern[str]]] = [
     ("failed", re.compile(rf"^Failed (?P<authmethod>\S+) for invalid user (?P<user>.*?) from {_IP}{_PORT}")),
     ("failed", re.compile(rf"^Failed (?P<authmethod>\S+) for (?P<user>.*?) from {_IP}{_PORT}")),
+    ("failed_pam", _PAM_FAILURE),
     ("accepted", re.compile(rf"^Accepted (?P<authmethod>\S+) for (?P<user>.*?) from {_IP}{_PORT}")),
     ("invalid_user", re.compile(rf"^Invalid user (?P<user>.*?) from {_IP}{_PORT}")),
     (
@@ -102,6 +110,8 @@ class SSHParser(Parser):
             if m is None:
                 continue
             groups = m.groupdict()
+            if groups.get("times"):
+                times = min(int(groups["times"]), _MOST_REPEATS)
             return LogEvent(
                 source=self.name,
                 raw=line,
@@ -116,6 +126,28 @@ class SSHParser(Parser):
             )
         self.stats.skipped += 1
         return None
+
+    def parse(self, lines: Iterable[str], file: str = "<stdin>") -> Iterator[LogEvent]:
+        """Use PAM's lines only in a log that has none of sshd's own about failures.
+
+        Most servers write both for the same attempt. On one that is set to log errors only, or that keeps sshd's
+        lines in another file, PAM's are all there is.
+        """
+        from_pam: list[LogEvent] = []
+        sshd_tells = False
+        for event in super().parse(lines, file):
+            if event.action == "failed_pam":
+                from_pam.append(event)
+                continue
+            sshd_tells = sshd_tells or event.action == "failed"
+            yield event
+        if sshd_tells:
+            self.stats.events -= len(from_pam)
+            self.stats.skipped += len({event.line_no for event in from_pam})
+            return
+        for event in from_pam:
+            event.action = "failed"
+            yield event
 
     def _timestamp(self, head: re.Match[str]) -> datetime | None:
         groups = head.groupdict()
