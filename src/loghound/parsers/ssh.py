@@ -39,6 +39,8 @@ _PAM_FAILURE = re.compile(
 
 # Order matters: the first matching pattern wins.
 _MESSAGES: list[tuple[str, re.Pattern[str]]] = [
+    # A client opens with "none" to ask which ways to log in there are. That is no attempt yet.
+    ("asked", re.compile(rf"^Failed none for (?:invalid user )?(?P<user>.*?) from {_IP}{_PORT}")),
     ("failed", re.compile(rf"^Failed (?P<authmethod>\S+) for invalid user (?P<user>.*?) from {_IP}{_PORT}")),
     ("failed", re.compile(rf"^Failed (?P<authmethod>\S+) for (?P<user>.*?) from {_IP}{_PORT}")),
     ("failed_pam", _PAM_FAILURE),

@@ -256,6 +256,19 @@ end-to-end run over the samples whose HTML/JSON reports are kept as a build arti
 - GeoIP / ASN enrichment for attacker IPs
 - Output to Slack / webhook and a SARIF report for code-scanning dashboards
 
+## Tried on real logs
+
+The samples in this repository are invented. I also ran loghound on two real server logs of 2,000 lines each from
+[Loghub](https://github.com/logpai/loghub) (Zhu et al., ISSRE 2023), which aren't copied here:
+
+- **An SSH server's `auth.log`.** 11 addresses had 5 or more failed logins within 5 minutes, by a separate count
+  that shares no code with loghound. It reported those 11 and no others. Before I read this log it found 9: two
+  attackers were hidden in folded lines.
+- **A Linux server from 2005 where only PAM wrote about logins.** It went from an unknown format to 39 reported
+  attackers. There is no list of the real ones to compare with.
+
+Two logs say little about how it does on yours.
+
 ## Responsible use
 
 loghound is a defensive tool for analyzing logs from systems you own or are allowed to

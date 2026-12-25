@@ -13,6 +13,7 @@ from loghound.parsers import AccessLogParser, JSONLogParser, SSHParser, detect_f
         ("Failed password for root from 203.0.113.5 port 4242 ssh2", "failed", "root", "203.0.113.5"),
         ("Failed password for invalid user bob from 203.0.113.5 port 1 ssh2", "failed", "bob", "203.0.113.5"),
         ("Failed publickey for git from 2001:db8::1 port 22 ssh2", "failed", "git", "2001:db8::1"),
+        ("Failed none for invalid user bob from 203.0.113.5 port 1 ssh2", "asked", "bob", "203.0.113.5"),
         ("Accepted publickey for alice from 10.0.0.2 port 5555 ssh2: ED25519 x", "accepted", "alice", "10.0.0.2"),
         ("Accepted password for admin from 203.0.113.5 port 5555 ssh2", "accepted", "admin", "203.0.113.5"),
         ("Invalid user oracle from 198.51.100.4 port 40000", "invalid_user", "oracle", "198.51.100.4"),
