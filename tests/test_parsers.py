@@ -66,6 +66,14 @@ def test_ssh_iso_timestamps_and_full_path_process():
     assert ev.timestamp == datetime(2026, 12, 21, 5, 0, 1, 500000, tzinfo=UTC)
 
 
+@pytest.mark.parametrize("program", ["sshd-session", "sshd-auth", "/usr/lib/openssh/sshd-session"])
+def test_ssh_reads_the_programs_that_newer_servers_use(program):
+    line = f"Dec 21 10:00:01 host {program}[7]: Failed password for root from 192.0.2.1 port 1 ssh2"
+    assert detect_format([line]) == "ssh"
+    (ev,) = SSHParser(year=2026).parse([line])
+    assert (ev.action, ev.user, ev.ip) == ("failed", "root", "192.0.2.1")
+
+
 def test_ssh_default_year_is_current():
     assert SSHParser().year == datetime.now(UTC).year
 

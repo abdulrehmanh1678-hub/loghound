@@ -19,6 +19,9 @@ _ISO_SYSLOG = re.compile(
     r"(?P<host>\S+)\s+(?P<proc>[\w.\-/]+)(?:\[\d+\])?:\s*(?P<msg>.*)$"
 )
 
+# Since OpenSSH 9.8 (July 2024) a program of its own handles each connection, and since 10.0 another one the login.
+_SSHD = {"sshd", "sshd-session", "sshd-auth"}
+
 _IP = r"(?P<ip>[0-9a-fA-F:.]+)"
 _PORT = r"(?: port (?P<port>\d+))?"
 
@@ -66,14 +69,14 @@ class SSHParser(Parser):
 
     def matches(self, line: str) -> bool:
         head = _BSD_SYSLOG.match(line) or _ISO_SYSLOG.match(line)
-        return bool(head and head.group("proc").rsplit("/", 1)[-1] == "sshd")
+        return bool(head and head.group("proc").rsplit("/", 1)[-1] in _SSHD)
 
     def parse_line(self, line: str, line_no: int, file: str) -> LogEvent | None:
         head = _BSD_SYSLOG.match(line) or _ISO_SYSLOG.match(line)
         if head is None:
             self.stats.malformed += 1
             return None
-        if head.group("proc").rsplit("/", 1)[-1] != "sshd":
+        if head.group("proc").rsplit("/", 1)[-1] not in _SSHD:
             self.stats.skipped += 1  # sudo, cron, systemd ... live in auth.log too
             return None
 
