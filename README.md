@@ -120,7 +120,7 @@ loghound analyze access.log --config my-rules.toml
 | `--html FILE` | Write a self-contained HTML report |
 | `--min-severity LEVEL` | Hide findings below `info`/`low`/`medium`/`high`/`critical` |
 | `--fail-on LEVEL` | Exit with status 1 if a finding at `LEVEL` or above remains |
-| `--year YEAR` | Year for classic syslog timestamps, which have none (default: current year) |
+| `--year YEAR` | Year in which a classic syslog file starts, since its timestamps have none (default: the latest year that puts no line in the future) |
 | `-v, --verbose` | Show evidence lines under each finding |
 | `-q, --quiet` | No terminal summary |
 | `--color / --no-color` | Force or disable colors (`NO_COLOR` is respected) |
@@ -130,7 +130,7 @@ file, bad config, unknown format).
 
 ### Supported log formats
 
-- **SSH**: OpenSSH `sshd` messages in syslog / `auth.log` / `secure`, with classic
+- **SSH**: OpenSSH messages (`sshd`, and `sshd-session` and `sshd-auth` on newer servers) in syslog / `auth.log` / `secure`, with classic
   (`Dec 21 10:00:01`) or ISO 8601 timestamps. Other programs in the same file (sudo,
   cron …) are skipped.
 - **Access logs**: Apache and Nginx Common and Combined Log Format, including escaped

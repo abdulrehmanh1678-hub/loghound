@@ -84,8 +84,23 @@ def test_a_folded_line_counts_as_often_as_it_says():
     assert sum(1 for _ in parser.parse([forged])) == 10_000
 
 
-def test_ssh_default_year_is_current():
-    assert SSHParser().year == datetime.now(UTC).year
+def years(parser: SSHParser, *days: str) -> list[tuple[int, int]]:
+    lines = [f"{day} 10:00:03 host sshd[9]: Failed password for root from 192.0.2.1 port 1 ssh2" for day in days]
+    return [(e.timestamp.year, e.timestamp.month) for e in parser.parse(lines)]
+
+
+def test_without_a_year_no_line_lies_in_the_future():
+    january = datetime(2027, 1, 5, 9, tzinfo=UTC)
+    assert years(SSHParser(now=january), "Dec 30", "Jan  4") == [(2026, 12), (2027, 1)]
+    # A clock that runs a few hours ahead is still today's.
+    assert years(SSHParser(now=january), "Jan  5", "Jan  8") == [(2027, 1), (2026, 1)]
+    assert years(SSHParser(now=january), "Feb 29") == [(2024, 2)]
+
+
+def test_a_given_year_is_the_year_in_which_the_log_starts():
+    assert years(SSHParser(year=2025), "Dec 31", "Jan  1", "Dec 31", "Jan  1") == [
+        (2025, 12), (2026, 1), (2025, 12), (2026, 1),
+    ]  # fmt: skip
 
 
 # --- access logs -----------------------------------------------------------------------

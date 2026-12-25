@@ -58,7 +58,7 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="LEVEL",
         help="exit with status 1 when a finding at LEVEL or above exists (useful in CI or cron)",
     )
-    analyze.add_argument("--year", type=int, help="year for syslog timestamps that have none (default: this year)")
+    analyze.add_argument("--year", type=int, help="year in which a log without years starts (default: the latest fit)")
     analyze.add_argument("-v", "--verbose", action="store_true", help="show evidence lines in the terminal output")
     analyze.add_argument("-q", "--quiet", action="store_true", help="no terminal summary")
     color = analyze.add_mutually_exclusive_group()

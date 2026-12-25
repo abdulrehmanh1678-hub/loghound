@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import re
-from datetime import UTC, datetime
+from calendar import isleap
+from datetime import UTC, datetime, timedelta
 
 from loghound.models import LogEvent, to_utc
 from loghound.parsers.base import Parser
@@ -61,15 +62,19 @@ _MONTHS = {name: number for number, name in enumerate(_MONTH_NAMES, start=1)}
 class SSHParser(Parser):
     """Extracts authentication events from ``sshd`` lines.
 
-    Classic syslog timestamps carry no year, so the parser uses ``year``
-    (default: the current year).
+    Classic syslog timestamps carry no year. Given ``year``, that is the year
+    of the first line, and a step from December to January starts the next one.
+    Otherwise each line gets the latest year that doesn't put it in the future.
     """
 
     name = "ssh"
 
-    def __init__(self, year: int | None = None) -> None:
+    def __init__(self, year: int | None = None, now: datetime | None = None) -> None:
         super().__init__()
-        self.year = year or datetime.now(UTC).year
+        self.year = year
+        # A server's clock or time zone can be ahead of this computer's.
+        self._latest = (now or datetime.now(UTC)) + timedelta(days=1)
+        self._month = 0
 
     def matches(self, line: str) -> bool:
         head = _BSD_SYSLOG.match(line) or _ISO_SYSLOG.match(line)
@@ -119,6 +124,19 @@ class SSHParser(Parser):
                 return to_utc(datetime.fromisoformat(groups["iso"].replace("Z", "+00:00")))
             month = _MONTHS[groups["month"]]
             hour, minute, second = (int(p) for p in groups["time"].split(":"))
-            return datetime(self.year, month, int(groups["day"]), hour, minute, second, tzinfo=UTC)
+            day = int(groups["day"])
+            if self.year is not None:
+                # A busy log can write the last seconds of a year after the first of the next, so this goes both ways.
+                self.year += {(12, 1): 1, (1, 12): -1}.get((self._month, month), 0)
+                self._month = month
+                return datetime(self.year, month, day, hour, minute, second, tzinfo=UTC)
+            # Eight years back there has always been a 29 February.
+            for year in range(self._latest.year, self._latest.year - 9, -1):
+                if (month, day) == (2, 29) and not isleap(year):
+                    continue
+                stamp = datetime(year, month, day, hour, minute, second, tzinfo=UTC)
+                if stamp <= self._latest:
+                    return stamp
+            return None
         except (KeyError, ValueError):
             return None
