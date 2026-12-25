@@ -22,6 +22,10 @@ _ISO_SYSLOG = re.compile(
 # Since OpenSSH 9.8 (July 2024) a program of its own handles each connection, and since 10.0 another one the login.
 _SSHD = {"sshd", "sshd-session", "sshd-auth"}
 
+# rsyslog can fold the same message from one process into "message repeated 5 times: [ Failed password ...]".
+_REPEATED = re.compile(r"^message repeated (?P<times>\d{1,9}) times: \[ ?(?P<msg>.*)\]$")
+_MOST_REPEATS = 10_000  # a damaged or forged number must not fill the memory
+
 _IP = r"(?P<ip>[0-9a-fA-F:.]+)"
 _PORT = r"(?: port (?P<port>\d+))?"
 
@@ -85,7 +89,9 @@ class SSHParser(Parser):
             self.stats.malformed += 1
             return None
 
-        msg = head.group("msg")
+        msg, times = head.group("msg"), 1
+        if repeated := _REPEATED.match(msg):
+            msg, times = repeated.group("msg"), min(int(repeated.group("times")), _MOST_REPEATS)
         for action, pattern in _MESSAGES:
             m = pattern.match(msg)
             if m is None:
@@ -101,6 +107,7 @@ class SSHParser(Parser):
                 user=groups.get("user") or None,
                 action=action,
                 message=msg,
+                times=times,
             )
         self.stats.skipped += 1
         return None

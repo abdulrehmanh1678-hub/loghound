@@ -49,6 +49,13 @@ def test_evidence_is_limited_and_truncated():
     assert items[0].line.endswith("…")
 
 
+def test_a_line_that_stands_for_many_events_is_shown_once(config):
+    folded, other = event(0, ip="192.0.2.1", action="failed", raw="5 times"), event(9, ip="192.0.2.1", action="failed")
+    (finding,) = detect_brute_force([folded] * 5 + [other], config)
+    assert finding.count == 6
+    assert [e.line for e in finding.evidence] == ["5 times", "raw line"]
+
+
 def test_plural():
     assert plural(1, "request") == "1 request"
     assert plural(2, "request") == "2 requests"

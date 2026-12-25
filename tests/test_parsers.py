@@ -74,6 +74,16 @@ def test_ssh_reads_the_programs_that_newer_servers_use(program):
     assert (ev.action, ev.user, ev.ip) == ("failed", "root", "192.0.2.1")
 
 
+def test_a_folded_line_counts_as_often_as_it_says():
+    parser = SSHParser(year=2026)
+    start = "Dec 21 10:00:01 host sshd[7]: message repeated"
+    events = list(parser.parse([f"{start} 5 times: [ Failed password for root from 192.0.2.1 port 1 ssh2]"]))
+    assert [(e.action, e.user, e.ip) for e in events] == [("failed", "root", "192.0.2.1")] * 5
+    assert (parser.stats.lines, parser.stats.events) == (1, 5)
+    forged = f"{start} 999999999 times: [ Failed password for root from 192.0.2.1 port 1 ssh2]"
+    assert sum(1 for _ in parser.parse([forged])) == 10_000
+
+
 def test_ssh_default_year_is_current():
     assert SSHParser().year == datetime.now(UTC).year
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
+from itertools import repeat
 
 from loghound.models import LogEvent
 
@@ -47,5 +48,5 @@ class Parser(ABC):
             self.stats.lines += 1
             event = self.parse_line(line, line_no, file)
             if event is not None:
-                self.stats.events += 1
-                yield event
+                self.stats.events += event.times
+                yield from repeat(event, event.times)

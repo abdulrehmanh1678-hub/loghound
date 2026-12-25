@@ -14,8 +14,12 @@ MAX_EVIDENCE_CHARS = 400
 
 
 def evidence(events: Iterable[LogEvent], limit: int = MAX_EVIDENCE) -> list[Evidence]:
-    result = []
+    result: list[Evidence] = []
+    before = None
     for event in events:
+        if event is before:
+            continue  # one line that stands for several events
+        before = event
         line = event.raw if len(event.raw) <= MAX_EVIDENCE_CHARS else event.raw[: MAX_EVIDENCE_CHARS - 1] + "…"
         result.append(Evidence(location=event.location, line=line))
         if len(result) >= limit:

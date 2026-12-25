@@ -58,6 +58,8 @@ class LogEvent:
     dst_port: int | None = None
     level: str | None = None
     message: str | None = None
+    times: int = 1
+    """How often it happened, when one line stands for several of the same."""
 
     @property
     def location(self) -> str:
